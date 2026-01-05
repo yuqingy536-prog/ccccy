@@ -1,10 +1,177 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8" />
-  <title>Minimal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正陽消防安全設備工程有限公司 | Chenyang Fire Safety Engineering Co., Ltd.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a', /* Deep Navy */
+                        accent: '#f97316',  /* Safety Orange */
+                        secondary: '#334155',
+                        light: '#f1f5f9',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #f97316; /* Accent Orange */
+            transition: width 0.3s;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        /* Custom details summary styles */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        .client-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+    </style>
 </head>
-<body>
-  <h1>Hello</h1>
-</body>
-</html>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-white text-xl shadow-md group-hover:bg-accent transition duration-300 flex-shrink-0">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+                <div>
+                    <h1 class="text-base md:text-xl font-bold text-primary tracking-wide group-hover:text-primary transition leading-tight">正陽消防安全設備工程有限公司</h1>
+                    <p class="text-[10px] md:text-xs text-slate-500 tracking-wider uppercase">Chenyang Fire Safety Engineering Co., Ltd.</p>
+                </div>
+            </a>
+
+            <!-- Mobile Menu Button (Visible only on small screens < lg) -->
+            <button id="mobile-menu-btn" class="lg:hidden text-slate-600 hover:text-accent focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+
+            <!-- Desktop Nav (Visible on large screens lg+) -->
+            <nav class="hidden lg:flex space-x-4 xl:space-x-6 items-center text-sm font-medium">
+                <a href="#home" class="nav-item text-slate-600 hover:text-primary transition whitespace-nowrap">首頁</a>
+                <a href="#about" class="nav-item text-slate-600 hover:text-primary transition whitespace-nowrap">關於我們</a>
+                <a href="#services" class="nav-item text-slate-600 hover:text-primary transition whitespace-nowrap">專業服務</a>
+                <a href="#sectors" class="nav-item text-slate-600 hover:text-primary transition whitespace-nowrap">服務領域</a>
+                <a href="#clients" class="nav-item text-slate-600 hover:text-primary transition whitespace-nowrap">實績名單</a>
+                <a href="#life" class="nav-item text-slate-600 hover:text-primary transition whitespace-nowrap">員工生活</a>
+                <a href="#recruit" class="nav-item text-accent font-bold transition whitespace-nowrap">人才招募</a>
+                <a href="#contact" class="px-4 py-2 bg-primary text-white rounded hover:bg-accent transition shadow hover:shadow-lg transform hover:-translate-y-0.5 duration-200 whitespace-nowrap">聯絡我們</a>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default, shown via JS on click) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg z-50">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-accent rounded">首頁</a>
+                <a href="#about" class="block px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-accent rounded">關於我們</a>
+                <a href="#services" class="block px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-accent rounded">專業服務</a>
+                <a href="#sectors" class="block px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-accent rounded">服務領域</a>
+                <a href="#clients" class="block px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-accent rounded">實績名單</a>
+                <a href="#life" class="block px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-accent rounded">員工生活</a>
+                <a href="#recruit" class="block px-3 py-2 text-accent font-bold bg-orange-50 rounded">人才招募</a>
+                <a href="#contact" class="block px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-accent rounded">聯絡我們</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section id="home" class="relative bg-primary text-white h-[600px] flex items-center justify-center overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=2070&auto=format&fit=crop" alt="City Safety" class="w-full h-full object-cover opacity-30">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-transparent"></div>
+            </div>
+            
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="md:w-3/4 lg:w-1/2">
+                    <div class="inline-flex items-center gap-2 py-1 px-3 border border-accent/50 bg-accent/10 text-accent text-sm font-semibold rounded-full mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                        Design • Engineering • Safety
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight">
+                        突破傳統工法<br>
+                        <span class="text-accent">創造最佳安全效益</span>
+                    </h2>
+                    <p class="text-lg text-slate-300 mb-8 leading-relaxed">
+                        我們不斷突破，採用能讓客戶節省成本、同時擁有最佳安全效果的工法。讓您在全力發展事業之餘，無後顧之憂地享受在安全的環境。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#services" class="px-8 py-4 bg-accent text-white font-bold rounded hover:bg-orange-600 transition shadow-lg shadow-orange-500/30 text-center">
+                            探索服務項目
+                        </a>
+                        <a href="#contact" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold rounded hover:bg-white/20 transition text-center">
+                            預約諮詢
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <!-- Image Grid Layout -->
+                    <div class="lg:w-1/2 relative">
+                        <div class="grid grid-cols-2 gap-4">
+                            <!-- Asian engineers looking at blueprints/site -->
+                            <img src="https://images.unsplash.com/photo-1507537362848-9c7e70b725c6?q=80&w=2070&auto=format&fit=crop" alt="Asian Engineers discussion" class="rounded-lg shadow-lg w-full h-64 object-cover transform translate-y-8">
+                            <!-- Construction site focus on safety -->
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop" alt="Safety First" class="rounded-lg shadow-lg w-full h-64 object-cover">
+                        </div>
+                        <!-- Decor element -->
+                        <div class="absolute -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-slate-50 rounded-full blur-3xl opacity-60"></div>
+                    </div>
+                    
+                    <div class="lg:w-1/2">
+                        <h3 class="text-accent font-bold tracking-wider text-sm mb-2 uppercase">About Chenyang</h3>
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">企業核心理念</h2>
+                        <div class="w-20 h-1.5 bg-accent mb-8"></div>
+                        
+                        <p class="text-xl text-slate-700 leading-relaxed font-medium mb-6">
+                            「讓客戶在發展事業之餘，享受在安全的環境。」
+                        </p>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                             正陽消防不僅是工程公司，更是您的安全策略夥伴。我們因應政府機關的要求，主動提供改建建議與材料選用諮詢，嘗試用最經濟的方式，讓客戶擁有最安全的建築物環境。
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="border-l-4 border-slate-200 p
